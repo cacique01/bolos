@@ -1,0 +1,139 @@
+/* ============ Bolos Davitech — landing page (protótipo) ============ */
+:root{
+  --amarelo:#FFE11A;
+  --amarelo-claro:#FFF3A6;
+  --vermelho:#D8231B;
+  --marrom:#3B1F12;
+  --marrom-suave:#5A3A2A;
+  --creme:#FFF7DC;
+  --bege:#F0E2A8;
+  --fonte-titulo:'Fraunces',Georgia,serif;
+  --fonte-texto:'DM Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--marrom);font-family:var(--fonte-texto);overflow-x:hidden}
+img,svg{max-width:100%}
+a{color:var(--marrom);text-decoration:none}
+a:hover{color:var(--vermelho)}
+a:focus-visible{outline:3px solid var(--marrom);outline-offset:3px;border-radius:6px}
+h1,h2,h3{font-family:var(--fonte-titulo);margin:0}
+p{margin:0}
+.container{max-width:1120px;margin:0 auto;padding:0 24px}
+
+/* Botões */
+.btn{display:inline-block;font-weight:700;font-size:17px;padding:16px 30px;border-radius:999px;transition:transform .15s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-vermelho{background:var(--vermelho);color:#fff}
+.btn-vermelho:hover{color:#fff}
+.btn-contorno{border:2px solid var(--marrom);padding:14px 28px}
+.btn-escuro{background:var(--marrom);color:var(--amarelo)}
+.btn-escuro:hover{color:var(--amarelo)}
+
+.eyebrow{font-weight:700;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--vermelho)}
+.titulo-secao{font-weight:900;font-size:clamp(32px,4.4vw,48px);line-height:1.08}
+
+/* ============ PARTE 1 — TOPO ============ */
+.topo{background:var(--amarelo)}
+.nav{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;padding-top:20px;padding-bottom:0}
+.logo{display:flex;align-items:center;gap:12px;font-family:var(--fonte-titulo);font-weight:900;font-size:24px}
+.nav ul{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;list-style:none;margin:0;padding:0;font-weight:700}
+.nav .pill{background:var(--marrom);color:var(--amarelo);padding:12px 22px;border-radius:999px}
+.nav .pill:hover{color:var(--amarelo)}
+
+.hero{display:grid;grid-template-columns:1.05fr 1fr;gap:48px;align-items:center;padding-top:44px;padding-bottom:64px}
+.hero-texto{display:flex;flex-direction:column;gap:20px;align-items:flex-start}
+.selo{background:var(--marrom);color:var(--amarelo);font-weight:700;font-size:14px;letter-spacing:.08em;text-transform:uppercase;padding:8px 16px;border-radius:999px}
+.hero h1{font-weight:900;font-size:clamp(44px,7vw,88px);line-height:.98;letter-spacing:-.02em}
+.hero h1 span{color:var(--vermelho)}
+.hero .lead{font-size:clamp(18px,2.2vw,22px);line-height:1.5;max-width:520px}
+.hero-botoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
+.hero-foto{position:relative;margin:0}
+.hero-foto img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;border-radius:32px;border:6px solid #fff;box-shadow:14px 14px 0 var(--marrom)}
+.hero-foto .badge{position:absolute;left:-12px;bottom:28px;background:var(--vermelho);color:#fff;font-weight:700;font-size:15px;padding:10px 18px;border-radius:999px;box-shadow:0 4px 0 rgba(59,31,18,.35)}
+.onda{display:block;width:100%;height:48px}
+
+/* ============ PARTE 2 — SOBRE ============ */
+.sobre{padding:48px 0 88px}
+.sobre-grid{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.sobre-texto{flex:1 1 420px;display:flex;flex-direction:column;gap:18px}
+.sobre-texto p{font-size:18px;line-height:1.65}
+.valores{flex:1 1 380px;display:flex;flex-direction:column;gap:16px}
+.valor{display:flex;gap:18px;align-items:flex-start;background:#fff;border-radius:20px;padding:22px;box-shadow:0 2px 0 var(--bege)}
+.valor svg{flex:none}
+.valor h3{font-size:22px;margin-bottom:6px}
+.valor p{line-height:1.55;color:var(--marrom-suave)}
+
+/* ============ PARTE 3 — PRODUTOS ============ */
+.produtos{background:var(--marrom);padding:88px 0}
+.produtos .cabecalho{display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:40px}
+.produtos .eyebrow{color:var(--amarelo)}
+.produtos .titulo-secao{color:var(--creme)}
+.produtos .cabecalho p{font-size:18px;line-height:1.6;color:#F3DFC0}
+.grade{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:24px}
+.card{background:var(--creme);border-radius:24px;padding:16px 16px 22px;display:flex;flex-direction:column;gap:14px}
+.card .thumb{background:#FFE986;border-radius:16px;padding:12px 0}
+.cake{display:block;width:100%;height:auto;max-height:170px}
+.cake .c1{fill:var(--c1)}
+.cake .c2{fill:var(--c2)}
+.cake .c3{fill:var(--c3)}
+.cake .c4{stroke:var(--c4);fill:none}
+.card .info{display:flex;flex-direction:column;gap:6px;padding:0 6px}
+.card h3{font-weight:700;font-size:23px;line-height:1.2}
+.card .info p{font-size:16px;line-height:1.5;color:var(--marrom-suave)}
+.card .rodape{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 6px;margin-top:auto}
+.preco{display:flex;flex-direction:column}
+.preco strong{font-family:var(--fonte-titulo);font-weight:900;font-size:28px;color:var(--vermelho)}
+.preco span{font-size:14px;color:var(--marrom-suave)}
+.card .btn{font-size:16px;padding:13px 22px}
+
+/* ============ PARTE 4 — LOCALIZAÇÃO ============ */
+.local{padding:88px 0}
+.local .cabecalho{display:flex;flex-direction:column;gap:12px;max-width:640px;margin-bottom:40px}
+.local-grid{display:flex;flex-wrap:wrap;gap:24px;align-items:stretch}
+.local-info{flex:1 1 400px;display:flex;flex-direction:column;gap:16px}
+.ficha{background:#fff;border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:14px;box-shadow:0 2px 0 var(--bege)}
+.ficha strong{display:block;font-size:14px;letter-spacing:.08em;text-transform:uppercase;color:var(--vermelho)}
+.ficha span{font-size:18px;line-height:1.5}
+.festa{background:var(--amarelo);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:8px}
+.festa h3{font-size:24px}
+.festa p{line-height:1.55}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.tags span{background:var(--marrom);color:var(--amarelo);font-weight:700;font-size:14px;padding:7px 14px;border-radius:999px}
+.mapa{flex:1 1 400px;min-height:360px;border-radius:24px;overflow:hidden;background:#F3E7C4;position:relative}
+.mapa svg{position:absolute;inset:0;width:100%;height:100%}
+.mapa .legenda{position:absolute;left:14px;bottom:12px;background:#fff;color:var(--marrom-suave);font-size:13px;padding:5px 10px;border-radius:999px}
+
+/* ============ PARTE 5 — CONTATO ============ */
+.contato{background:var(--vermelho);padding:88px 0}
+.contato-grid{display:flex;flex-wrap:wrap;gap:48px;align-items:flex-start}
+.passos{flex:1 1 420px;display:flex;flex-direction:column;gap:24px;color:#fff}
+.passos .eyebrow{color:var(--amarelo)}
+.passos ol{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:16px}
+.passos li{display:flex;gap:16px;align-items:center;font-size:18px;line-height:1.4}
+.passos li b{flex:none;width:44px;height:44px;border-radius:50%;background:var(--amarelo);color:var(--marrom);font-family:var(--fonte-titulo);font-weight:900;font-size:22px;display:flex;align-items:center;justify-content:center}
+.cartao{flex:1 1 380px;background:var(--creme);border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:20px}
+.cartao h3{font-weight:900;font-size:28px}
+.cartao .btn{text-align:center;font-size:18px;padding:18px 24px}
+.contatos{display:flex;flex-direction:column;gap:14px;font-size:17px;line-height:1.4}
+.contatos strong{display:block;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--vermelho)}
+
+/* ============ RODAPÉ ============ */
+.rodape-site{background:var(--marrom);color:#F3DFC0;padding:32px 24px;text-align:center;font-size:15px;line-height:1.6}
+.rodape-site strong{font-family:var(--fonte-titulo);font-size:20px;color:var(--amarelo)}
+
+/* ============ RESPONSIVO ============ */
+@media (max-width:860px){
+  .hero{grid-template-columns:1fr;gap:40px;padding-top:32px}
+  .hero-foto .badge{left:12px}
+  .hero-foto img{box-shadow:10px 10px 0 var(--marrom)}
+}
+@media (max-width:520px){
+  .nav ul{gap:8px 16px}
+  .produtos,.local,.contato{padding:64px 0}
+  .cartao{padding:24px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .btn{transition:none}
+}

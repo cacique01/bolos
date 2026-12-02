@@ -22,7 +22,10 @@
       <svg width="44" height="44" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#D8231B"/><path d="M10 24h20v6a2 2 0 0 1-2 2H12a2 2 0 0 1-2-2z" fill="#FFE11A"/><path d="M12 24c0-5 3-8 8-8s8 3 8 8z" fill="#fff"/><circle cx="20" cy="13" r="2.5" fill="#FFE11A"/></svg>
       Bolos Davitech
     </a>
-    <ul>
+    <!-- Botão de menu (aparece só em telas pequenas) -->
+    <input class="menu-input" type="checkbox" id="menu-toggle" aria-controls="menu-principal">
+    <label class="menu-btn" for="menu-toggle"><span class="sr-only">Abrir ou fechar o menu</span><i></i><i></i><i></i></label>
+    <ul id="menu-principal">
       <li><a href="#sobre">Sobre</a></li>
       <li><a href="#produtos">Bolos</a></li>
       <li><a href="#local">Localização</a></li>
@@ -82,71 +85,120 @@
     <div class="cabecalho">
       <span class="eyebrow">Nossa vitrine</span>
       <h2 class="titulo-secao">Bolos para todo gosto e todo bolso</h2>
-      <p>Escolha o seu preferido e peça pelo WhatsApp. Valores de referência do protótipo.</p>
+      <p>Escolha uma categoria, veja os sabores e peça pelo WhatsApp. Valores de referência do protótipo.</p>
     </div>
 
-    <div class="grade">
+    <!-- Filtro feito só com CSS: os 3 inputs ficam antes dos botões e da grade -->
+    <div class="vitrine">
+      <input class="filtro-input" type="radio" name="categoria" id="cat-com" checked>
+      <input class="filtro-input" type="radio" name="categoria" id="cat-sem">
+      <input class="filtro-input" type="radio" name="categoria" id="cat-pote">
 
-      <article class="card">
+      <div class="filtros" role="group" aria-label="Escolha a categoria de bolo">
+        <label for="cat-com">Bolos com cobertura</label>
+        <label for="cat-sem">Bolos sem cobertura</label>
+        <label for="cat-pote">Bolos de pote</label>
+      </div>
+
+      <div class="grade">
+
+      <article class="card" data-cat="com">
         <div class="thumb">
-          <svg class="cake" viewBox="0 0 200 150" role="img" aria-label="Bolo de chocolate com morango" style="--c1:#5A2E1B;--c2:#3B1F12;--c3:#D8231B;--c4:#FFE9B0">
-            <ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/><circle class="c3" cx="100" cy="53" r="9"/><circle class="c3" cx="64" cy="60" r="5"/><circle class="c3" cx="136" cy="60" r="5"/><circle class="c3" cx="82" cy="70" r="4"/><circle class="c3" cx="118" cy="70" r="4"/>
-          </svg>
+          <svg class="cake" viewBox="0 0 200 150" role="img" aria-label="Bolo de chocolate com morango" style="--c1:#5A2E1B;--c2:#3B1F12;--c3:#D8231B;--c4:#FFE9B0"><ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/><circle class="c3" cx="100" cy="53" r="9"/><circle class="c3" cx="64" cy="60" r="5"/><circle class="c3" cx="136" cy="60" r="5"/><circle class="c3" cx="82" cy="70" r="4"/><circle class="c3" cx="118" cy="70" r="4"/></svg>
         </div>
         <div class="info"><h3>Bolo de Chocolate com Morango</h3><p>Massa fofinha de chocolate, ganache cremosa e morangos frescos por cima.</p></div>
         <div class="rodape"><div class="preco"><strong>R$ 79,90</strong><span>1,5 kg · serve 12 fatias</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="com">
         <div class="thumb">
-          <svg class="cake" viewBox="0 0 200 150" role="img" aria-label="Bolo formigueiro" style="--c1:#E9C27A;--c2:#6B3820;--c3:#FFE11A;--c4:#FFF3D6">
-            <ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/><circle class="c3" cx="100" cy="53" r="9"/><circle class="c3" cx="64" cy="60" r="5"/><circle class="c3" cx="136" cy="60" r="5"/><circle class="c3" cx="82" cy="70" r="4"/><circle class="c3" cx="118" cy="70" r="4"/>
-          </svg>
+          <svg class="cake" viewBox="0 0 200 150" role="img" aria-label="Bolo formigueiro com cobertura de brigadeiro" style="--c1:#E9C27A;--c2:#6B3820;--c3:#FFE11A;--c4:#FFF3D6"><ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/><circle class="c3" cx="100" cy="53" r="9"/><circle class="c3" cx="64" cy="60" r="5"/><circle class="c3" cx="136" cy="60" r="5"/><circle class="c3" cx="82" cy="70" r="4"/><circle class="c3" cx="118" cy="70" r="4"/></svg>
         </div>
         <div class="info"><h3>Bolo Formigueiro</h3><p>Massa branca amanteigada com granulado de chocolate e cobertura de brigadeiro.</p></div>
         <div class="rodape"><div class="preco"><strong>R$ 54,00</strong><span>1,2 kg · serve 10 fatias</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="com">
         <div class="thumb">
-          <svg class="cake" viewBox="0 0 200 150" role="img" aria-label="Bolo romeu e julieta" style="--c1:#F6E3B0;--c2:#FFF8E6;--c3:#C2362B;--c4:#C2362B">
-            <ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/><circle class="c3" cx="100" cy="53" r="9"/><circle class="c3" cx="64" cy="60" r="5"/><circle class="c3" cx="136" cy="60" r="5"/><circle class="c3" cx="82" cy="70" r="4"/><circle class="c3" cx="118" cy="70" r="4"/>
-          </svg>
+          <svg class="cake" viewBox="0 0 200 150" role="img" aria-label="Bolo romeu e julieta com cobertura branca" style="--c1:#F6E3B0;--c2:#FFF8E6;--c3:#C2362B;--c4:#C2362B"><ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/><circle class="c3" cx="100" cy="53" r="9"/><circle class="c3" cx="64" cy="60" r="5"/><circle class="c3" cx="136" cy="60" r="5"/><circle class="c3" cx="82" cy="70" r="4"/><circle class="c3" cx="118" cy="70" r="4"/></svg>
         </div>
         <div class="info"><h3>Bolo Romeu e Julieta</h3><p>Bolo de leite com recheio de queijo cremoso e goiabada, cobertura branca.</p></div>
         <div class="rodape"><div class="preco"><strong>R$ 62,00</strong><span>1,3 kg · serve 10 fatias</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="com">
         <div class="thumb">
-          <svg class="cake" viewBox="0 0 200 150" role="img" aria-label="Bolo de cenoura com chocolate" style="--c1:#E88A2B;--c2:#4A2817;--c3:#FFE11A;--c4:#F7C27A">
-            <ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/><circle class="c3" cx="100" cy="53" r="9"/><circle class="c3" cx="64" cy="60" r="5"/><circle class="c3" cx="136" cy="60" r="5"/><circle class="c3" cx="82" cy="70" r="4"/><circle class="c3" cx="118" cy="70" r="4"/>
-          </svg>
+          <svg class="cake" viewBox="0 0 200 150" role="img" aria-label="Bolo de cenoura com cobertura de chocolate" style="--c1:#E88A2B;--c2:#4A2817;--c3:#FFE11A;--c4:#F7C27A"><ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/><circle class="c3" cx="100" cy="53" r="9"/><circle class="c3" cx="64" cy="60" r="5"/><circle class="c3" cx="136" cy="60" r="5"/><circle class="c3" cx="82" cy="70" r="4"/><circle class="c3" cx="118" cy="70" r="4"/></svg>
         </div>
         <div class="info"><h3>Cenoura com Chocolate</h3><p>O clássico caseiro: massa de cenoura macia com calda de chocolate brilhante.</p></div>
         <div class="rodape"><div class="preco"><strong>R$ 48,00</strong><span>1 kg · serve 8 fatias</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="sem">
         <div class="thumb">
-          <svg class="cake" viewBox="0 0 200 150" role="img" aria-label="Bolo de fubá com goiabada" style="--c1:#F2C94C;--c2:#E8B53A;--c3:#C2362B;--c4:#C2362B">
-            <ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/><circle class="c3" cx="100" cy="53" r="9"/><circle class="c3" cx="64" cy="60" r="5"/><circle class="c3" cx="136" cy="60" r="5"/><circle class="c3" cx="82" cy="70" r="4"/><circle class="c3" cx="118" cy="70" r="4"/>
-          </svg>
+          <svg class="cake sem" viewBox="0 0 200 150" role="img" aria-label="Bolo de fubá com goiabada, sem cobertura" style="--c1:#F2C94C;--c2:#E8B53A;--c3:#E8B53A;--c4:#C2362B"><ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/></svg>
         </div>
         <div class="info"><h3>Fubá com Goiabada</h3><p>Bolo de fubá fofinho com goiabada derretida no meio. Perfeito com café.</p></div>
         <div class="rodape"><div class="preco"><strong>R$ 39,00</strong><span>900 g · serve 8 fatias</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
       </article>
 
-      <article class="card">
+      <article class="card" data-cat="sem">
         <div class="thumb">
-          <svg class="cake" viewBox="0 0 200 150" role="img" aria-label="Pudim de leite com calda de caramelo" style="--c1:#F0C26B;--c2:#B5651D;--c3:#FFF3D6;--c4:#FFE9B0">
-            <ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/><circle class="c3" cx="100" cy="53" r="9"/><circle class="c3" cx="64" cy="60" r="5"/><circle class="c3" cx="136" cy="60" r="5"/><circle class="c3" cx="82" cy="70" r="4"/><circle class="c3" cx="118" cy="70" r="4"/>
-          </svg>
+          <svg class="cake sem" viewBox="0 0 200 150" role="img" aria-label="Bolo de laranja, sem cobertura" style="--c1:#F4A93B;--c2:#E8922A;--c3:#E8922A;--c4:#FFD27A"><ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/></svg>
         </div>
-        <div class="info"><h3>Pudim de Leite</h3><p>Cremoso, sem furinhos e com calda de caramelo dourada.</p></div>
-        <div class="rodape"><div class="preco"><strong>R$ 45,00</strong><span>900 g · serve 8 fatias</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
+        <div class="info"><h3>Bolo de Laranja</h3><p>Massa leve e perfumada de laranja, assada na hora para o café da tarde.</p></div>
+        <div class="rodape"><div class="preco"><strong>R$ 36,00</strong><span>900 g · serve 8 fatias</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
       </article>
 
+      <article class="card" data-cat="sem">
+        <div class="thumb">
+          <svg class="cake sem" viewBox="0 0 200 150" role="img" aria-label="Bolo de milho cremoso, sem cobertura" style="--c1:#F7D94C;--c2:#EEC531;--c3:#EEC531;--c4:#FFE98A"><ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/></svg>
+        </div>
+        <div class="info"><h3>Bolo de Milho Cremoso</h3><p>Feito com milho de verdade: úmido, macio e com gostinho de festa junina.</p></div>
+        <div class="rodape"><div class="preco"><strong>R$ 38,00</strong><span>900 g · serve 8 fatias</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
+      </article>
+
+      <article class="card" data-cat="sem">
+        <div class="thumb">
+          <svg class="cake sem" viewBox="0 0 200 150" role="img" aria-label="Bolo caseiro de leite, sem cobertura" style="--c1:#F6E3B0;--c2:#EBCF8A;--c3:#EBCF8A;--c4:#FFF3D6"><ellipse cx="100" cy="124" rx="86" ry="14" fill="#fff"/><ellipse class="c1" cx="100" cy="118" rx="62" ry="13"/><rect class="c1" x="38" y="62" width="124" height="56"/><path class="c4" d="M38 90 Q100 108 162 90" stroke-width="6"/><ellipse class="c2" cx="100" cy="62" rx="62" ry="15"/></svg>
+        </div>
+        <div class="info"><h3>Bolo Caseiro de Leite</h3><p>Simples e fofinho, aquele clássico que combina com um cafezinho.</p></div>
+        <div class="rodape"><div class="preco"><strong>R$ 34,00</strong><span>800 g · serve 8 fatias</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
+      </article>
+
+      <article class="card" data-cat="pote">
+        <div class="thumb">
+          <svg class="pote" viewBox="0 0 200 150" role="img" aria-label="Bolo de pote de chocolate com coco" style="--b1:#5A2E1B;--b2:#FFF0B8;--b3:#3B1F12;--b4:#7A4A30"><ellipse cx="100" cy="133" rx="70" ry="10" fill="#fff"/><polygon class="b1" points="52,44 148,44 145.5,70 54.5,70"/><polygon class="b2" points="54.5,70 145.5,70 143.8,88 56.2,88"/><polygon class="b3" points="56.2,88 143.8,88 141.9,108 58.1,108"/><polygon class="b4" points="58.1,108 141.9,108 140,128 60,128"/><g fill="#fff"><ellipse cx="84" cy="47" rx="7" ry="2.5"/><ellipse cx="104" cy="46" rx="8" ry="2.5"/><ellipse cx="124" cy="48" rx="6" ry="2.5"/><ellipse cx="94" cy="52" rx="6" ry="2"/></g><rect x="47" y="32" width="106" height="14" rx="5" fill="#fff" fill-opacity=".6" stroke="#D9CFA8" stroke-width="2"/></svg>
+        </div>
+        <div class="info"><h3>Pote de Chocolate com Coco</h3><p>Camadas de massa de chocolate, creme de baunilha e coco ralado.</p></div>
+        <div class="rodape"><div class="preco"><strong>R$ 12,00</strong><span>250 ml · cada</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
+      </article>
+
+      <article class="card" data-cat="pote">
+        <div class="thumb">
+          <svg class="pote" viewBox="0 0 200 150" role="img" aria-label="Bolo de pote de brigadeiro com morango" style="--b1:#C2362B;--b2:#FFF0B8;--b3:#5A2E1B;--b4:#3B1F12"><ellipse cx="100" cy="133" rx="70" ry="10" fill="#fff"/><polygon class="b1" points="52,44 148,44 145.5,70 54.5,70"/><polygon class="b2" points="54.5,70 145.5,70 143.8,88 56.2,88"/><polygon class="b3" points="56.2,88 143.8,88 141.9,108 58.1,108"/><polygon class="b4" points="58.1,108 141.9,108 140,128 60,128"/><g fill="#fff"><ellipse cx="84" cy="47" rx="7" ry="2.5"/><ellipse cx="104" cy="46" rx="8" ry="2.5"/><ellipse cx="124" cy="48" rx="6" ry="2.5"/><ellipse cx="94" cy="52" rx="6" ry="2"/></g><rect x="47" y="32" width="106" height="14" rx="5" fill="#fff" fill-opacity=".6" stroke="#D9CFA8" stroke-width="2"/></svg>
+        </div>
+        <div class="info"><h3>Pote de Brigadeiro com Morango</h3><p>Massa de chocolate, brigadeiro cremoso e calda de morango.</p></div>
+        <div class="rodape"><div class="preco"><strong>R$ 14,00</strong><span>250 ml · cada</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
+      </article>
+
+      <article class="card" data-cat="pote">
+        <div class="thumb">
+          <svg class="pote" viewBox="0 0 200 150" role="img" aria-label="Bolo de pote de doce de leite" style="--b1:#C98A3B;--b2:#FFF0B8;--b3:#E9C27A;--b4:#B87333"><ellipse cx="100" cy="133" rx="70" ry="10" fill="#fff"/><polygon class="b1" points="52,44 148,44 145.5,70 54.5,70"/><polygon class="b2" points="54.5,70 145.5,70 143.8,88 56.2,88"/><polygon class="b3" points="56.2,88 143.8,88 141.9,108 58.1,108"/><polygon class="b4" points="58.1,108 141.9,108 140,128 60,128"/><g fill="#fff"><ellipse cx="84" cy="47" rx="7" ry="2.5"/><ellipse cx="104" cy="46" rx="8" ry="2.5"/><ellipse cx="124" cy="48" rx="6" ry="2.5"/><ellipse cx="94" cy="52" rx="6" ry="2"/></g><rect x="47" y="32" width="106" height="14" rx="5" fill="#fff" fill-opacity=".6" stroke="#D9CFA8" stroke-width="2"/></svg>
+        </div>
+        <div class="info"><h3>Pote de Doce de Leite</h3><p>Massa branca, creme de baunilha e doce de leite caseiro.</p></div>
+        <div class="rodape"><div class="preco"><strong>R$ 12,00</strong><span>250 ml · cada</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
+      </article>
+
+      <article class="card" data-cat="pote">
+        <div class="thumb">
+          <svg class="pote" viewBox="0 0 200 150" role="img" aria-label="Bolo de pote de maracujá" style="--b1:#F5C518;--b2:#FFF8E6;--b3:#F6E3B0;--b4:#FFE11A"><ellipse cx="100" cy="133" rx="70" ry="10" fill="#fff"/><polygon class="b1" points="52,44 148,44 145.5,70 54.5,70"/><polygon class="b2" points="54.5,70 145.5,70 143.8,88 56.2,88"/><polygon class="b3" points="56.2,88 143.8,88 141.9,108 58.1,108"/><polygon class="b4" points="58.1,108 141.9,108 140,128 60,128"/><g fill="#fff"><ellipse cx="84" cy="47" rx="7" ry="2.5"/><ellipse cx="104" cy="46" rx="8" ry="2.5"/><ellipse cx="124" cy="48" rx="6" ry="2.5"/><ellipse cx="94" cy="52" rx="6" ry="2"/></g><rect x="47" y="32" width="106" height="14" rx="5" fill="#fff" fill-opacity=".6" stroke="#D9CFA8" stroke-width="2"/></svg>
+        </div>
+        <div class="info"><h3>Pote de Maracujá</h3><p>Bolo de leite com mousse de maracujá azedinho e docinho.</p></div>
+        <div class="rodape"><div class="preco"><strong>R$ 12,00</strong><span>250 ml · cada</span></div><a class="btn btn-vermelho" href="#contato">Quero este</a></div>
+      </article>
+
+      </div>
     </div>
   </div>
 </section>
@@ -219,6 +271,17 @@
   <strong>Bolos Davitech</strong><br>
   Protótipo de demonstração: nome, endereço, preços e contatos são fictícios. Desenvolvido por Davi TI ADS.
 </footer>
+
+<!-- Opcional: fecha o menu ao tocar em um link. Sem este script o menu continua abrindo e fechando pelo botão. -->
+<script>
+(function () {
+  var toggle = document.getElementById('menu-toggle');
+  if (!toggle) return;
+  document.querySelectorAll('#menu-principal a').forEach(function (link) {
+    link.addEventListener('click', function () { toggle.checked = false; });
+  });
+})();
+</script>
 
 </body>
 </html>
